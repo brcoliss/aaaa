@@ -1,0 +1,307 @@
+*{
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  /* Imagem de fundo fixa e gradiente preto suave */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0) 100%), url('Karma 13 Infos/Fotos/show-2.aajpg.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: cover;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.video-container {
+ position: absolute;
+ top: 550px;        
+ left: 50%;
+ transform: translateX(-50%);
+ display: flex;
+ gap: 20px;              
+ z-index: 10;         
+ border-radius: 200px;  
+}
+.poster {
+ position: absolute;
+ top: 550px;        
+ left: 50%;
+ transform: translateX(-50%);
+ display: flex;
+ gap: 30px;              
+ z-index: 10;   
+ top: 1000px;   
+ left: 50%;
+ transform: translateX(-50%);
+ width: 700px;
+ height:1000px;
+ pointer-events: none;
+ border-radius: 10px;
+ top: 1150px;
+ left: 50%;
+ transform: translateX(-50%);
+ justify-content: center;
+  z-index: 10;
+}
+
+ .dvds {
+  display: flex;
+  margin-top: 20px;
+  justify-content: center;
+  align-items: center;
+  max-width: 900px;
+  position: relative;
+  top: -744px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+   height: calc(var(--cd-size) + 20px);
+   overflow:visible;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+ }
+ 
+
+ .dvd {
+ width: 500px;
+ height: 300px;
+ border-radius: 50%;
+ background: url('Karma 13 Infos/Icons/cd.png') no-repeat center/cover; 
+ animation: girar 2s linear;
+ animation-fill-mode: forwards;
+ opacity: 0;
+ transform: rotate(0deg);
+
+ top: -100px;
+ transition: none;
+ position: relative;
+ transform: scale(0,5);
+ opacity: 0;
+ animation: girar 3s linear infinite, juntar 2s ease forwards;
+ gap: 100px;
+ max-width: 100%;
+ max-height: auto;
+ }
+ .dvds.juntos {
+  gap: 10px; 
+}
+
+
+.dvd.in {
+  opacity: 1;
+  transform: translateX(0) rotate(0deg) scale(1);
+  transition: transform 4s ease, opacity 4s ease;
+}
+
+  @keyframes girar {
+  0% { opacity: 0; transform: rotate(0deg) scale(0.5); }
+   50% { opacity: 1; transform: rotate(360deg) scale(1.1); }
+   100% { opacity: 1; transform: rotate(720deg) scale(1); }
+ }
+
+ @keyframes juntar {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  
+}
+
+.dvd.left {
+  animation: entrarEsquerda 4s ease forwards;
+}
+
+
+.dvd.right {
+  animation: entrarDireita 4s ease forwards;
+}
+
+@keyframes entrarEsquerda {
+  0% {
+    opacity: 0;
+    transform: translateX(-600px) rotate(-720deg) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes entrarDireita {
+  0% {
+    opacity: 0;
+    transform: translateX(600px) rotate(720deg) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+
+
+
+
+
+
+
+}
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* garante que fica por cima */
+}
+
+.modal-content {
+  background: #222;
+  padding: 20px;
+  border-radius: 15px;
+  width: 400px;
+  color: #fff;
+  text-align: center;
+  animation: aparecer 0.3s ease;
+}
+
+.close {
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@keyframes aparecer {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+
+
+/* Animações */
+@keyframes entrarEsquerda {
+  0% { opacity: 0; transform: translateX(-200px) rotate(0deg) scale(0.5); }
+  100% { opacity: 1; transform: translateX(0) rotate(720deg) scale(1); }
+} 
+@keyframes entrarDireita {
+  0% { opacity: 0; transform: translateX(200px) rotate(0deg) scale(0.5); }
+  100% { opacity: 1; transform: translateX(0) rotate(720deg) scale(1); }
+} 
+
+.esquerda {
+  animation: entrarEsquerda 1.2s ease forwards;
+} 
+.direita {
+  animation: entrarDireita 1.2s ease forwards;
+}
+
+
+.agenda {
+  max-width: 800px;
+  margin: 150px auto;
+  padding: 40px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(50%);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  animation: fadeInUp 1s ease forwards;
+  transform: translateY(-650px);
+  animation-delay: 1s;
+  animation-fill-mode: forwards;
+}
+
+.agenda h2 {
+ font-size: 2.8rem;
+ margin-bottom: 25px;
+ color: #f1f1f1;
+}
+
+.agenda ul {
+ list-style: none;
+ padding: 0;
+ margin: 0;
+ display: flex;
+ flex-direction: column;
+ gap: 15px;
+
+}
+
+.agenda li {
+ font-size: 1.3rem;
+ padding: 15px;
+ border-radius: 10px;
+ background: rgba(255, 255, 255, 0.1);
+ color: #f1f1f1;
+ transition: 0.3s ease;
+}
+
+.agenda li:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-5px)
+}
+
+
+.agenda p {
+  font-size: 18px;
+  margin-top: 10px;
+  color: rgb(255, 255, 255);
+  text-align: center;
+}
+
+  @media (max-width: 600px) {
+  .agenda {
+    margin: 50px 10px;
+    padding: 20px;
+  }
+
+  .agenda h2 {
+    font-size: 2rem;
+  }
+
+  .agenda li {
+    font-size: 1rem;
+    padding: 10px;
+  }
+ }
+ 
+.historia img {
+  position: relative;
+  left: 10%;
+  pointer-events: none;
+  margin-bottom: 200px;
+  margin-top: 200px;
+  width: 200px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0,
+  0, 0.5);
+  animation: fadeInUp 1s ease forwards;
+  transform: translateY(-50px);
+  animation-delay: 1s;
+  animation-fill-mode: forwards;
+
+}
+
+.historia h2 {
+  font-size: 2.8rem;
+  margin-bottom: 100px;
+  color: rgb(243, 243, 243);
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+
+
+}
